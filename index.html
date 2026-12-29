@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<title>Certificate verification | AI Confluence</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ee;color:#112942;font:16px/1.55 system-ui}header,footer{display:flex;justify-content:space-between;align-items:center;padding:24px 6%;gap:14px}header{background:#102840;color:white}b{font: bold 23px Georgia}small,label{font:bold 11px system-ui;text-transform:uppercase;letter-spacing:1.7px}header small{color:#edd195}main{max-width:660px;margin:clamp(30px,8vh,94px) auto;padding:0 18px}article{background:white;border:1px solid #dedcd2;border-top:4px solid #b7914c;border-radius:12px;box-shadow:0 12px 45px #172f4710;padding:clamp(22px,5vw,46px)}h1{font:normal clamp(31px,5vw,43px)/1.1 Georgia;margin:16px 0}p,dt,footer{color:#516376}form{margin-top:32px}div{display:flex;gap:10px;margin:9px 0}input,button{border-radius:7px;font:inherit;padding:14px}input{flex:1;min-width:0;border:1px solid #acb7c2}button{background:#113452;color:white;border:none;cursor:pointer;font-weight:600;padding-inline:24px}button:hover{background:#21527c}section{margin-top:24px;border-top:1px solid #ddd}h2{font-size:21px;color:#943922}.valid{color:#08664b}.demo{color:#825615}dl{display:grid;grid-template-columns:40% 60%;gap:10px 0;font-size:15px}dd{margin:0;font-weight:600;overflow-wrap:anywhere}footer{font-size:13px;border-top:1px solid #ddd;flex-wrap:wrap}a{color:inherit}svg{vertical-align:middle;margin-right:10px}aside{margin:20px;text-align:center;font-size:14px;color:#50627a}@media(max-width:530px){div{flex-direction:column}header small{display:none}dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:9px}}
+</style>
+<header><b><svg width="33" height="36" viewBox="0 0 34 38" fill="none" stroke="#e6c788" stroke-width="2"><path d="M17 2L32 8V18Q31 29 17 36Q3 29 2 18V8Z"/><path d="M9 18l6 6 11-12"/></svg>AI Confluence</b><small>Hackathon · IIT Guwahati</small></header>
+<main><article><small>Certificate registry</small><h1>Verify a certificate</h1><p>Enter the ID printed beside the QR code. Compare the name and award with the details on the certificate.</p>
+<form method="get"><label for="code">Certificate ID</label><div><input required maxlength="64" id="code" name="id" placeholder="AICH-2026-…" autocomplete="off" spellcheck="false"><button>Verify →</button></div></form>
+<section aria-live="polite" hidden></section></article>
+<aside id="sample">Preview only · <a href="?id=DEMO-2026">Try a sample certificate</a></aside></main>
+<footer>AI Confluence · Hackathon<a href="mailto:event.aich@gmail.com">event.aich@gmail.com</a></footer>
+<script>
+const records=/*DATA*/[];
+const field=document.querySelector('input'),result=document.querySelector('section');
+document.querySelector('#sample').hidden=!!records.length;
+function show(){
+ const id=field.value.trim().toUpperCase();field.value=id;
+ result.replaceChildren();result.hidden=false;
+ function add(parent,tag,value){const el=document.createElement(tag);el.textContent=value;parent.append(el);return el}
+ const demo=id==='DEMO-2026'&&!records.length;
+ const row=demo?{name:'Sample participant',team:'Example team',award:'Participation',event:'AI Confluence 2026 Hackathon',date:'27 December 2026'}:records.find(r=>r.id===id);
+ if(!row){add(result,'h2',records.length?'Certificate not found':'No published records');add(result,'p',records.length?'Check the ID or contact the organizers.':'This preview contains only the sample ID DEMO-2026.');return}
+ if(row.status==='revoked'){add(result,'h2','Certificate revoked');add(result,'p',id+' is no longer valid. Please contact the organizers.');return}
+ add(result,'h2',demo?'Sample only · No credential issued':'✓ Certificate verified').className=demo?'demo':'valid';
+ const list=add(result,'dl','');
+ for(const [key,value] of Object.entries({'Holder':row.name,'Award':row.award,'Team':row.team,'Event':row.event,'Event date':row.date,'Certificate ID':id,'Issued by':'AI Confluence Hackathon Organizing Team'})){
+ if(value){add(list,'dt',key);add(list,'dd',value)}}
+}
+field.oninput=()=>{result.hidden=true};
+field.value=new URLSearchParams(location.search).get('id')||'';if(field.value)show()
+</script></html>
