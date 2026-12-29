@@ -4,28 +4,33 @@
 *{box-sizing:border-box}body{margin:0;background:#f7f5ee;color:#112942;font:16px/1.55 system-ui}header,footer{display:flex;justify-content:space-between;align-items:center;padding:24px 6%;gap:14px}header{background:#102840;color:white}b{font: bold 23px Georgia}small,label{font:bold 11px system-ui;text-transform:uppercase;letter-spacing:1.7px}header small{color:#edd195}main{max-width:660px;margin:clamp(30px,8vh,94px) auto;padding:0 18px}article{background:white;border:1px solid #dedcd2;border-top:4px solid #b7914c;border-radius:12px;box-shadow:0 12px 45px #172f4710;padding:clamp(22px,5vw,46px)}h1{font:normal clamp(31px,5vw,43px)/1.1 Georgia;margin:16px 0}p,dt,footer{color:#516376}form{margin-top:32px}div{display:flex;gap:10px;margin:9px 0}input,button{border-radius:7px;font:inherit;padding:14px}input{flex:1;min-width:0;border:1px solid #acb7c2}button{background:#113452;color:white;border:none;cursor:pointer;font-weight:600;padding-inline:24px}button:hover{background:#21527c}section{margin-top:24px;border-top:1px solid #ddd}h2{font-size:21px;color:#943922}.valid{color:#08664b}.demo{color:#825615}dl{display:grid;grid-template-columns:40% 60%;gap:10px 0;font-size:15px}dd{margin:0;font-weight:600;overflow-wrap:anywhere}footer{font-size:13px;border-top:1px solid #ddd;flex-wrap:wrap}a{color:inherit}svg{vertical-align:middle;margin-right:10px}aside{margin:20px;text-align:center;font-size:14px;color:#50627a}@media(max-width:530px){div{flex-direction:column}header small{display:none}dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:9px}}
 </style>
 <header><b><svg width="33" height="36" viewBox="0 0 34 38" fill="none" stroke="#e6c788" stroke-width="2"><path d="M17 2L32 8V18Q31 29 17 36Q3 29 2 18V8Z"/><path d="M9 18l6 6 11-12"/></svg>AI Confluence</b><small>Hackathon · IIT Guwahati</small></header>
-<main><article><small>Certificate registry</small><h1>Verify a certificate</h1><p>Enter the ID printed beside the QR code. Compare the name and award with the details on the certificate.</p>
+<main><article><small>Certificate registry</small><h1>Verify a certificate</h1><p>Enter the ID printed beside the QR code. Check that the ID shown here matches the one printed on your certificate.</p>
 <form method="get"><label for="code">Certificate ID</label><div><input required maxlength="64" id="code" name="id" placeholder="AICH-2026-…" autocomplete="off" spellcheck="false"><button>Verify →</button></div></form>
 <section aria-live="polite" hidden></section></article>
-<aside id="sample">Preview only · <a href="?id=DEMO-2026">Try a sample certificate</a></aside></main>
+<aside>AI Confluence 2026 · 26–27 December 2026</aside></main>
 <footer>AI Confluence · Hackathon<a href="mailto:event.aich@gmail.com">event.aich@gmail.com</a></footer>
 <script>
-const records=/*DATA*/[];
-const field=document.querySelector('input'),result=document.querySelector('section');
-document.querySelector('#sample').hidden=!!records.length;
-function show(){
- const id=field.value.trim().toUpperCase();field.value=id;
- result.replaceChildren();result.hidden=false;
- function add(parent,tag,value){const el=document.createElement(tag);el.textContent=value;parent.append(el);return el}
- const demo=id==='DEMO-2026'&&!records.length;
- const row=demo?{name:'Sample participant',team:'Example team',award:'Participation',event:'AI Confluence 2026 Hackathon',date:'27 December 2026'}:records.find(r=>r.id===id);
- if(!row){add(result,'h2',records.length?'Certificate not found':'No published records');add(result,'p',records.length?'Check the ID or contact the organizers.':'This preview contains only the sample ID DEMO-2026.');return}
- if(row.status==='revoked'){add(result,'h2','Certificate revoked');add(result,'p',id+' is no longer valid. Please contact the organizers.');return}
- add(result,'h2',demo?'Sample only · No credential issued':'✓ Certificate verified').className=demo?'demo':'valid';
- const list=add(result,'dl','');
- for(const [key,value] of Object.entries({'Holder':row.name,'Award':row.award,'Team':row.team,'Event':row.event,'Event date':row.date,'Certificate ID':id,'Issued by':'AI Confluence Hackathon Organizing Team'})){
- if(value){add(list,'dt',key);add(list,'dd',value)}}
+const records=["14b6d1e9b062373b130a3ef5e64a3f84c5aa4aec0acad663cba460d666aad0b8", "16bbed7b7b7eb02995a33d6ed4fdb47ad17d76e01ec9a6f0e0bfbbada72efa73", "1c8e1c5283dd8c3af562b032c6d33a077638b63c4cf865ab9918c3094a35e70c", "29689a33a614c8a8b3b9346929a1c5103d58a9e0f8f16f54cff52f7954ed93c7", "3fdbd688c435657b0830104110ec09ca1772cc232837e02201a82fa5f26aaaef", "43471c5b2b2421579f6bb89075596b918a8d133354e60397bfd8cadef5b89b0b", "4790e95f3d017f5ba9ebfa8c3ea739e0a66e1bbaaa6824d0dd69b80911fec983", "56633bf4f7d7ed2efb0e50e905433e47c79efa83c3561ff6f525be126a4d1a04", "5d79b31084b1c1172e7252906d6f7aa83ffa83b9075239647794870fce1b6abc", "631076adc8945c0c31fdc62a2b53e0708116e9b9ead2e1feff07adc3b2bfe1bf", "6b0b3013a0574ebdf8b59b897a4bdf81af944b741f8d7923070564f88299152e", "6d2dd8231d2b41e09377142c70ae9d7adad107f643584c20ee4adee204af6bc4", "7478726f95f21ecb95205569e4b746ca22f6d15c8300edb302ff4718ebb6247e", "765918d5d0f3ffee40e284e4e6385993f6e86ae0e146735f1053ade550f11613", "82d1e75c8d8b87916db5bafc8bc8909d9838c0c074211c2748ee4a38ae629ad2", "88af3e543091e6983308a7f16d46b161c7fbdedd12799802d19b9db2d9a9a93f", "88e259d76ec8328f5f38b29774a340f2d991dc458690a6080a0cfa1221b9924f", "8c7ebf54a1c71e7c1c4d164c8396bf65ecd0d7493b9824a663e6a53d34c37aec", "92d05a611e6f9cf5dfbed2a976e767c9fffc2cfb7d3d90fc7f3caa09df565137", "a3b07353974df7f9b658894b6500aedfaf632d7c5e287dd188138d1fc530a2fe", "b09621127029553d068b57bc757d09e3f2601bf8cdb93b77b6c3a35f917e60da", "b55bff7e9ceca56b0413592f57036609b7a329db5627e602d3fd61128126a88a", "b6089914cbb6538e80ca69ba9fead35bc62a0912376bfaaa14991dfdc36480c1", "b930c64d5dbc46f87742c5d108688d51bd69f7a8ea76716a30952eadfecf596c", "ba6c253ba09bf135d8c20a38c8c40043c2a2131aed01c7d68aacd7bff51c0be4", "bf64601fae01e8595f69455576b96686b0a25103af824a52dfc090002d67e3ab", "cbef2944b52426499d584504179fb3fe0c665c8596a80005622ddaf7222143c4", "cbff6700413c5acb8153795cd0818313d871f6774debc81f1af4b247db701b63", "cc6eb48b56478392bc1bc94bd813564e1704ba808b62bf9a6e58d9943a82630e", "d8bee0f988d9c38219da854a82ece185094696033c6062d3e3919d6e158abd39", "dbf140b3faef2af8edb4f888eca7a16a540b5c58ee02801de12bf2c23f87d90b", "df034df5ac91a502e85961cbb80d4b6692e7cd11d4b283b15524ac920d21cc37", "e146ed22392b23d57d85264dfe8f15058a17ae0a781815a7b46b99876e365ab5", "e829c18f98fff53154b82b13df81422b782a379c8a4f231dcf066fe1de2bf93d", "eece1c582aacf050852bb4ee7a18fad4fdc068136bd74a01f78f2e0c3b080f65", "f21563b1c2af73b581ee21d67b7ab9e1bee14c451ff1fcd1fb851328539d8215", "f4967ea8d8163357c8393dcd40bbe656ae48bf6b00d504f98fcc01f782d9cf22", "f9185062506b484e9d3f6ec3674eb9bff899e0de0ff654ad8443af1a9f88e188"];
+const field=document.querySelector('input'), result=document.querySelector('section'),form=document.querySelector('form');
+let seq=0;
+function add(parent,tag,value){const el=document.createElement(tag);el.textContent=value;parent.append(el);return el}
+async function show(){
+ const ticket=++seq;
+ const raw=field.value.toUpperCase().replace(/[\s-]/g,'');
+ const id=/^AICH2026[A-Z2-7]{16}$/.test(raw)?'AICH-2026-'+raw.slice(8).match(/.{4}/g).join('-'):field.value.trim().toUpperCase();
+ field.value=id;result.replaceChildren();result.hidden=false;
+ try{
+ const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(id));
+ const tag=Array.from(new Uint8Array(hash)).map(v=>v.toString(16).padStart(2,'0')).join('');
+ if(ticket!==seq)return;
+ if(!records.includes(tag)){add(result,'h2','Certificate ID not found');add(result,'p','Check the ID or contact the organizers.');return}
+ add(result,'h2','✓ Certificate ID verified').className='valid';
+ add(result,'strong',id).style.overflowWrap='anywhere';
+ add(result,'p','This ID is registered for the AI Confluence 2026 Hackathon at IIT Guwahati. To confirm the holder or award, contact the organizing team.');
+ }catch(e){if(ticket===seq)add(result,'p','Verification unavailable. Open the HTTPS link in a current browser or contact the organizers.')}
 }
-field.oninput=()=>{result.hidden=true};
-field.value=new URLSearchParams(location.search).get('id')||'';if(field.value)show()
+field.oninput=()=>{seq++;result.hidden=true};
+form.onsubmit=e=>{e.preventDefault();history.replaceState(null,'',location.pathname+'#'+encodeURIComponent(field.value.trim()));show()};
+function loadID(){field.value=location.hash.slice(1).replace(/%20/g,' ')||new URLSearchParams(location.search).get('id')||'';if(field.value)show();else{seq++;result.hidden=true}}
+window.onhashchange=loadID;loadID();
 </script></html>
